@@ -1,0 +1,19 @@
+{
+  "name": "forebuy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Forebuy, procurement planning and spend demo for Amber (browser only)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/engine.test.mjs && node test/db.test.mjs",
+    "test:ui": "node test/how.mjs && node check/records.mjs 9615 && node check/rules.mjs 9617 && node check/survive.mjs 9616 && node test/shots.mjs 1280 720"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}
