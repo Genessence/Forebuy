@@ -28,6 +28,7 @@ npm ci
 npm run build
 npm test
 npm run test:ui
+npm run test:browser
 ```
 
 | Folder | What is inside |

@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test/engine.test.mjs && node test/db.test.mjs",
+    "test:browser": "bash check/browser/run.sh all",
     "test:ui": "node test/how.mjs && node check/records.mjs 9615 && node check/rules.mjs 9617 && node check/survive.mjs 9616 && node test/shots.mjs 1280 720"
   },
   "dependencies": {

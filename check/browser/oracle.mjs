@@ -1,0 +1,9 @@
+// Expected figures from the raw stored records only. Shares no code with the app.
+export const open = ls => { const P = JSON.parse(ls['forebuy.data.v1']), o = { rev: P.rev, ctl: P.ctl }; for (const [t, { k, r }] of Object.entries(P.T)) o[t] = r.map(a => Object.fromEntries(k.map((x, i) => [x, a[i]]))); return o; };
+const mt = d => (+d.slice(0, 4) - 2025) * 12 + +d.slice(5, 7) - 4, S = (a, f) => a.reduce((n, x) => n + (f(x) || 0), 0);
+export function facts(db, f = {}) { // f: {p, c, m, s, ts}. Closed months from receipts and costs, budget from budget rows
+  const C = Object.fromEntries(db.materials.map(m => [m.id, m.c])), pl = Object.fromEntries([...db.indirect, ...db.projects].map(x => [x.id, x])), on = t => !f.ts || f.ts.includes(t), ok = (p, c, s) => (!f.p || p === f.p) && (!f.c || c === f.c) && (!f.s || s === f.s);
+  const R = db.receipts.filter(r => on(mt(r.d)) && (!f.m || r.m === f.m) && ok(r.p, C[r.m], r.s)), K = f.m ? [] : db.costs.filter(x => { const o = pl[x.i]; return o && on(x.t) && ok(o.p, o.cat || 'CAPEX', o.s); }), B = f.s ? [] : db.budgets.filter(b => on(b.t) && (!f.m || b.m === f.m) && ok(b.p, C[b.m])), D = db.demand.filter(d => on(d.t) && (!f.m || d.m === f.m) && ok(d.p, C[d.m]));
+  return { lines: R.length, qty: S(R, r => r.q), received: S(R, r => r.q * r.r), invoiced: S(R, r => r.q * r.r * (r.iv ?? 100) / 100), returned: S(R, r => r.ret), price: S(R, r => r.q) ? S(R, r => r.q * r.r) / S(R, r => r.q) : null, indirectReceived: S(K, x => x.a), indirectPlanned: S(K, x => x.open + x.unc), directBudget: S(B, b => b.q * b.r), indirectBudget: S(K, x => x.bud), netDemand: S(D, d => d.q) };
+}
+export function shares(db, m, ts) { const R = db.receipts.filter(r => r.m === m && (!ts || ts.includes(mt(r.d)))), T = S(R, r => r.q), o = {}; for (const r of R) o[r.s] = (o[r.s] || 0) + r.q / T * 100; return o; }
