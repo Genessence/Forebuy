@@ -1,16 +1,8 @@
 /* Sign in. A demo gate: it opens the right role, it does not protect the data. */
-import { useState, useEffect, useRef } from 'react'; import * as E from './engine.js'; import * as S from './store.js'; import { num, supName } from './ui.jsx'; import { SUPC } from './charts.jsx'; import logo from './amber-logo.png';
+import { useState, useEffect, useRef } from 'react'; import * as S from './store.js'; import logo from './amber-logo.png';
 const K = 'forebuy.in', LAST = 'forebuy.last'; export const signedIn = () => { try { return !!sessionStorage.getItem(K); } catch { return false; } }, signOff = () => { try { sessionStorage.removeItem(K); } catch { } };
 const last = () => { try { return localStorage.getItem(LAST); } catch { return null; } };
-/* the worked example from the records, before and after its shortage is shared out */
-function Proof({ s }) {
-  const t = E.NOW + 1, m = E.matById[E.EXAMPLE], a = m && E.allocMonth(m, t, s.approved, { mode: 'fixed', redistribute: false }), b = m && E.allocMonth(m, t, s.approved, { mode: 'fixed', redistribute: true }); if (!a?.D || !b?.rows.length) return null;
-  const top = Math.max(...b.rows.map(r => r.q), 1);
-  return <div className="lgc"><header><b>{E.matName(m)}</b><span>{E.mLabel(t)}</span></header><p className="lgn1"><b>{num(a.D)}</b> units needed</p>
-    <ul>{b.rows.map((r, i) => { const w = a.rows[i]?.q || 0, up = r.q - w; return <li key={r.s}><span>{supName(r.s)}</span><div><i style={{ width: w / top * 100 + '%', background: SUPC[i % SUPC.length] }} />{up > 0 && <i className="up" style={{ width: up / top * 100 + '%', borderColor: SUPC[i % SUPC.length] }} />}</div><b>{num(r.q)}</b></li>; })}</ul>
-    <footer>{a.unmet > 0 ? b.unmet < 1 ? <><b>{num(a.unmet)}</b> units had no supplier. Now all are covered.</> : <><b>{num(b.unmet)}</b> units still need a supplier.</> : 'Every unit has a supplier.'}</footer></div>;
-}
-export function Login({ s, onIn, restore }) {
+export function Login({ onIn, restore }) {
   const L = S.db().logins || [], first = L.find(x => x.id === last()) || L.find(x => x.role === 'cm') || L[0], [mail, setMail] = useState(first?.mail || ''), [pw, setPw] = useState(first?.pw || ''), [see, setSee] = useState(false), [err, setErr] = useState(''), btn = useRef();
   useEffect(() => { btn.current?.focus({ preventScroll: true }); }, []);
   const pick = x => { setMail(x.mail); setPw(x.pw); setErr(''); }, on = L.find(x => x.mail.toLowerCase() === mail.trim().toLowerCase());
@@ -24,5 +16,5 @@ export function Login({ s, onIn, restore }) {
         {err && <p className="red lge" role="alert">{err}</p>}
         <button ref={btn} className="b b1 lgb">Sign in</button></div>
       <p className="m s13">Demo sign-in. It picks a role and does not protect the data.</p></form>
-    <section className="lgf" aria-label="About Forebuy"><h2>Know what to buy, who supplies it and what it will cost.</h2><Proof s={s} /></section></div>;
+    <section className="lgf" aria-label="About Forebuy"><h2>Know what to buy, who supplies it and what it will cost.</h2>{L.length > 0 && <div className="lgc"><header><b>Demo logins</b><span>Choose one to fill it in</span></header><table><thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead><tbody>{L.map(x => <tr key={x.id} className={x === on ? 'on' : ''} onClick={() => { pick(x); btn.current?.focus(); }}><td><button type="button" aria-pressed={x === on}>{x.n}</button></td><td>{x.mail}</td><td>{x.pw}</td></tr>)}</tbody></table></div>}</section></div>;
 }

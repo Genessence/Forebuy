@@ -8,7 +8,7 @@ Procurement planning and spend demo for Amber Enterprises. It runs in the browse
 
 Double-click `Forebuy.html`, or drag it into Chrome. Everything you add, change or delete stays in that browser's local storage. To start again, open Data, Activity and choose Reset demo data.
 
-New here? Open **Guide, How it works** in the app.
+New here? Sign in with any login listed on the sign-in page. A short guided tour starts for that role. **Guide, Guided tours** has the tours of all five roles.
 
 ## Branches
 
@@ -17,7 +17,7 @@ New here? Open **Guide, How it works** in the app.
 | `main` | Lilac | `Forebuy.html` |
 | `paper` | Paper | `Forebuy-Paper.html` |
 
-Both use the same data and the same calculations. Each keeps its own records, so both can be open at the same time.
+Both use the same data and the same calculations. The guided tours are in `main` only. Each keeps its own records, so both can be open at the same time.
 
 ## Change it
 
