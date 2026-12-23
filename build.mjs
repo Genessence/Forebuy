@@ -7,4 +7,5 @@ const icon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.
 const out = path.join(H, '..', 'Forebuy-Paper.html');
 fs.writeFileSync(out, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Forebuy</title><link rel="icon" href="${icon}"><style>${css}</style></head><body><div id="root"></div><script>${fs.readFileSync('src/rescue.js', 'utf8')}</script><script>${js}</script></body></html>`);
 fs.copyFileSync(out, path.join(H, 'Forebuy-Paper.html')); // the copy kept in the repository
+fs.mkdirSync('public', { recursive: true }); fs.copyFileSync(out, 'public/index.html'); // what Vercel serves
 console.log(out, (fs.statSync(out).size / 1024 | 0) + ' KB');
