@@ -1,5 +1,5 @@
 // Content of every saved file (a), main flows at 390 wide (b), screens at 390 (c). argv 2 = part, argv 3 = port
-import { ui, z, A, ALL, oracle, tot, same, idOf } from './ui.mjs'; import { pages, parseCsv, csvOf, sNames, mName } from './pg.mjs'; const part = process.argv[2] || 'a', t = await ui(+process.argv[3] || 9511, part === 'a' ? {} : { w: 390, h: 844, mobile: true }), ok = t.ok; await t.load(); await t.role('Finance'); await t.role('Commodity Manager'); const db = await t.db(), S = (L, f) => L.reduce((a, x) => a + (+f(x) || 0), 0), M = 'KHD946037034';
+import { ui, z, A, ALL, oracle, tot, same, idOf } from './ui.mjs'; import { pages, parseCsv, csvOf, sNames, mName } from './pg.mjs'; const part = process.argv[2] || 'a', t = await ui(+process.argv[3] || 9511, part === 'a' ? {} : { w: 390, h: 844, mobile: true }), ok = t.ok; await t.load(); await t.role('Finance'); await t.role('Commodity Manager'); const db = await t.db(), S = (L, f) => L.reduce((a, x) => a + (+f(x) || 0), 0), M = 'CT-1001';
 const eq = (n, a, b, tol = 1) => ok(n, Math.abs(a - b) <= tol + Math.abs(b) * 1e-7, `file ${a}, expected ${b}`), last = async () => { await z(250); const x = await t.ev('(__cap||[]).at(-1)'); return x && parseCsv(x); };
 if (part === 'a') {
   const O = oracle(db), F = O.F, N = sNames(db); await t.cap(); let f; await t.role('Data owner');

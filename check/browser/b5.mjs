@@ -1,5 +1,5 @@
 // Figures of the 12 pages that had no check: on the first data, then after each edit. Port 9511. argv 2 = part
-import { ui, idOf } from './ui.mjs'; import { pages } from './pg.mjs'; const t = await ui(+process.argv[3] || 9511); await t.load(); await t.role('Finance'); await t.role('Commodity Manager'); const M = 'KHD946037034', part = process.argv[2] || 'a';
+import { ui, idOf } from './ui.mjs'; import { pages } from './pg.mjs'; const t = await ui(+process.argv[3] || 9511); await t.load(); await t.role('Finance'); await t.role('Commodity Manager'); const M = 'CT-1001', part = process.argv[2] || 'a';
 if (part === 'a') { await pages(t, 'first data', { m: M }); }
 await t.role('Data owner'); const db = await t.db();
 if (part === 'b') {

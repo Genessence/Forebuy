@@ -41,6 +41,6 @@ export function Records() {
       <Fig v={num(all.length)}>{all.length === 1 ? 'record' : 'records'}. Change one and every page works itself out again.</Fig>{ed ? !T.fixed && <B1 onClick={() => setD({ id: null, t })}>Add {T.one.toLowerCase()}</B1> : <B1 onClick={() => setRole('data')}>Work as Data owner to edit</B1>}
       <div className="note"><H2 t="Tables" /><div className="links">{ks.map(k => <button type="button" key={k} aria-current={k === t || undefined} onClick={() => { setQ(''); go('records', k); }}><span title={D.TABLES[k].n}>{D.TABLES[k].n}</span><em>{num(D.rows(db, k).length)}</em></button>)}</div></div></>}>
     <Rg c="w"><div className="bar"><Find v={q} on={setQ} ph={`Find in ${T.n.toLowerCase().replace('mrn', 'MRN')}`} w={230} /><B2 onClick={() => csv(`Forebuy-${t}.csv`, T.fields.map(f => f.n), rows.map(x => T.fields.map(f => textOf(f, x.r[f.k], M[f.k]))))}>Save as CSV</B2></div>
-      <Tbl key={t} h="max(420px, calc(100dvh - 250px))" label={T.n} rows={rows} cols={cols} empty={<Emp t="No record matches">{q ? 'Try part of a name or a code.' : `Add the first ${T.one.toLowerCase()}.`}</Emp>} /></Rg>
+      <Tbl key={t} h="max(var(--mn, 300px), calc(var(--H, 100dvh) - 250px - var(--sq, 0px)))" label={T.n} rows={rows} cols={cols} empty={<Emp t="No record matches">{q ? 'Try part of a name or a code.' : `Add the first ${T.one.toLowerCase()}.`}</Emp>} /></Rg>
     {dl && dl.t === t && <RecDlg key={t + dl.id} t={t} id={dl.id} onClose={() => setD(null)} />}</Page>;
 }

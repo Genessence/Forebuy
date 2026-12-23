@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo as memo0, useLayoutEffect, createContext, useContext } from 'react';
+import { tipZ } from './fit.js'; import { useState, useRef, useEffect, useMemo as memo0, useLayoutEffect, createContext, useContext } from 'react';
 import * as E from './engine.js'; import { NEEDS } from './store.js';
 export const App = createContext(null); export const useApp = () => useContext(App);
 /* every remembered result is worked out again after a stored record changes */
@@ -104,4 +104,4 @@ export function Dialog({ t, children, onClose, foot, wide }) { const r = useRef(
 
 /* ---------- measuring and tips ---------- */
 export function useSize(min = 200) { const r = useRef(), [z, setZ] = useState([600, min]); useLayoutEffect(() => { const f = () => { const e = r.current; if (e?.clientWidth) setZ(p => p[0] === e.clientWidth && p[1] === e.clientHeight ? p : [e.clientWidth, e.clientHeight]); }; f(); const o = new ResizeObserver(f); o.observe(r.current); return () => o.disconnect(); }, []); return [r, Math.max(220, z[0]), Math.max(120, z[1])]; }
-export function useTip() { const [t, setT] = useState(null); const el = t && <div className="tip" role="status" style={{ left: Math.max(6, Math.min(t.x + 14, innerWidth - 270)), top: Math.min(t.y + 16, innerHeight - 170) }}>{t.c}</div>; return [el, (e, c) => setT(c ? { x: e.clientX, y: e.clientY, c } : null)]; }
+export function useTip() { const [t, setT] = useState(null); const el = t && <div className="tip" role="status" style={{ left: Math.max(6, Math.min(t.x + 14, innerWidth / tipZ() - 270)), top: Math.min(t.y + 16, innerHeight / tipZ() - 170) }}>{t.c}</div>; return [el, (e, c) => setT(c ? { x: e.clientX / tipZ(), y: e.clientY / tipZ(), c } : null)]; }

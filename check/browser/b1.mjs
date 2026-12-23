@@ -1,5 +1,5 @@
 // Buying records through real clicks: receipts, orders, demand, budget, shares, materials, suppliers. Port 9511. argv 2 = part a or b
-import { ui, A, idOf } from './ui.mjs'; const t = await ui(9511); await t.load(); await t.role('Data owner'); const ok = t.ok; const M = 'KHD946037034'; const db0 = await t.db(), C = db0.materials.find(m => m.id === M).c; const L = db0.links.filter(l => l.m === M), S = L[0].s;
+import { ui, A, idOf } from './ui.mjs'; const t = await ui(9511); await t.load(); await t.role('Data owner'); const ok = t.ok; const M = 'CT-1001'; const db0 = await t.db(), C = db0.materials.find(m => m.id === M).c; const L = db0.links.filter(l => l.m === M), S = L[0].s;
 const cyc = async (tb, id, f, up, dn, o) => { ok(`${tb}: ${f} raised and saved`, await t.edit(tb, id, { [f]: up })); await t.check(`${tb}: ${f} up to ${up}, pages follow`, o); ok(`${tb}: ${f} lowered`, await t.edit(tb, id, { [f]: dn })); await t.check(`${tb}: ${f} down to ${dn}`, o); await t.undo(); await t.undo(); const n = await t.db(); ok(`${tb}: two undos bring the record back`, JSON.stringify(n[tb].find(r => idOf(tb, r) === id)) === JSON.stringify(db0[tb].find(r => idOf(tb, r) === id)), id); };
 const W = { m: M, s: S, c: C }; const part = process.argv[2] || 'a';
 if (part === 'a') {

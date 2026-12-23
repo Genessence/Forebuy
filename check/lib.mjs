@@ -1,6 +1,6 @@
 // Shared helpers for the browser checks. They open the built Forebuy-Paper.html over file:// in their own Chrome.
 import { chrome, URL0 } from '../test/chrome.mjs'; import { build } from 'esbuild'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; import fs from 'node:fs';
-export const H = import.meta.dirname, KD = 'forebuy.paper.data.v1', KS = 'forebuy.paper.v1';
+export const H = import.meta.dirname, KD = 'forebuy.paper.data.v2', KS = 'forebuy.paper.v2';
 export const PAGES = ['command', 'material', 'supplier', 'commodity', 'market', 'price', 'landed', 'trade', 'trade/freight', 'trade/lead', 'trade/fta', 'sources', 'demand', 'import', 'forecast', 'compare', 'share', 'alloc', 'actual', 'capacity', 'spend', 'approve', 'budget', 'capex', 'scenario', 'saving', 'exposure', 'gaps', 'data', 'match', 'records', 'materials', 'suppliers', 'links', 'defs', 'access', 'activity', 'guide'];
 export async function dbLib() { const f = path.join(H, '..', '.tmp', `db-${process.pid}.mjs`); await build({ entryPoints: [path.join(H, '../src/db.js')], bundle: true, format: 'esm', outfile: f, logLevel: 'error' }); const m = await import(pathToFileURL(f)); fs.rmSync(f); return m; }
 export async function open(port, o) {

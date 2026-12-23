@@ -1,6 +1,6 @@
 // State lives in localStorage only. Approved plan and working draft are kept apart; approval is the only way across.
 import * as E from './engine.js'; import * as D from './db.js';
-const KEY = 'forebuy.paper.v1'; export const DKEY = D.KEY_DB;
+const KEY = 'forebuy.paper.v2'; export const DKEY = D.KEY_DB;
 /* the records: one set of tables in the browser, the engine is rebuilt from it after every change */
 let DB = D.loadDb(); E.init(DB); export const db = () => DB; const setDb = d => { E.init(d); DB = d; }; export const reload = () => setDb(D.loadDb());
 export const ROLES = {
@@ -31,7 +31,7 @@ export const LAND0 = () => ({ q: { fob: 13.6, fx: null, dom: 1380, wt: 20000, pr
 export function seedState() {
   const multi = E.MATERIALS.filter(m => m.elig.length > 1 && !m.demo), a = multi.find(m => m.c === 'Copper tube') || multi[0], at = '2026-12-21T10:40:00.000Z', d20 = '2026-12-20T07:40:00.000Z';
   const p = a && E.seedPolicy(a), rows = p && p.rows.map((r, i) => ({ ...r, target: r.target + (i === 0 ? -5 : i === 1 ? 5 : 0) }));
-  // a waiting demand change on three real materials, January 2027
+  // a waiting demand change on three materials, January 2027
   const dm = E.MATERIALS.filter(m => !m.demo && !m.gross && ['Motors', 'Aluminium foil', 'Plastic granules'].includes(m.c)).filter((m, i, l) => l.findIndex(x => x.c === m.c) === i).slice(0, 3);
   const dem = {}; dm.forEach((m, i) => { const q = Object.keys(m.ps).sort((x, y) => m.ps[y] - m.ps[x])[0], pk = m.pack || 1; dem[`${m.id}|${q}|21`] = Math.round(E.baseDemand(m, q, 21) * (1.04 + i * .02) / pk) * pk; });
   const doc = (id, kind, title, when, payload, note, log) => ({ id, kind, title, status: 'Submitted', at: when, by: 'cm', rev: log ? log.filter(l => /ubmitted/.test(l.a)).length : 1, payload, note, log: log || [{ at: when, by: 'cm', a: 'Submitted', c: note }] });
@@ -53,12 +53,12 @@ export function seedState() {
       { id: 'ACT-1', t: 'Review copper tube buying after the November price fall', c: 'Copper tube', pr: 'High', owner: 'Commodity Manager', due: '2026-12-26', st: 'Open', src: 'LME Copper, one month change' },
       { id: 'ACT-2', t: 'Ask HIPS suppliers to pass on the November resin fall', c: 'Plastic granules', pr: 'Medium', owner: 'Commodity Manager', due: '2027-01-08', st: 'Open', src: 'HIPS resin, one month change' },
       { id: 'ACT-3', t: 'Agree dollar cover for February imports', c: 'Copper tube', pr: 'Medium', owner: 'Finance', due: '2026-12-30', st: 'Open', src: 'INR per USD' },
-      { id: 'ACT-4', t: 'Check the diesel price, last reading is from 5 November', c: 'Steel', pr: 'Low', owner: 'Data owner', due: '2026-12-20', st: 'Open', src: 'Diesel, Dehradun' }],
+      { id: 'ACT-4', t: 'Check the diesel price, last reading is from 5 November', c: 'Steel', pr: 'Low', owner: 'Data owner', due: '2026-12-20', st: 'Open', src: 'Diesel' }],
     corrections: [], imports: [], imp: null, mapped: {}, notes: {}, access: { cats: null, plants: null }, landed: LAND0(), landVers: [],
     capProps: [
       { id: 'CAP-3', m: E.EXAMPLE, s: 'EX-A', t: 22, q: 90000, st: 'Proposed', at, note: 'Third shift from February' },
       { id: 'CAP-1', m: E.EXAMPLE, s: 'EX-A', t: 21, q: 80000, st: 'Verified', at: d20, note: 'Site visit, 20 December' }],
-    audit: [{ at, by: 'data', a: 'Loaded MRN May-26 extract', d: `${E.LINE_COUNT.toLocaleString('en-IN')} lines matched to the materials in this demo` }], recent: [],
+    audit: [{ at, by: 'data', a: 'Loaded the sample receipts, May-26', d: `${E.LINE_COUNT.toLocaleString('en-IN')} lines matched to the materials in this demo` }], recent: [],
   }).s;
 }
 /* scenarios saved by an older version kept one figure per metal, now it is one per market price */

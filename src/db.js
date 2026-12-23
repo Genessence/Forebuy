@@ -1,6 +1,6 @@
 // Every record the app uses. Seeded once into this browser, then only the stored copy counts. No screen code, no calculations.
 import SEED from './db.seed.json';
-export const KEY_DB = 'forebuy.paper.data.v1';
+export const KEY_DB = 'forebuy.paper.data.v2';
 const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], lab = t => `${MN[(t + 3) % 12]}-${25 + Math.floor((t + 3) / 12)}`; // month 0 is April 2025
 export const monthOfDate = d => { const [y, m] = String(d).split('-').map(Number); return (y - 2025) * 12 + m - 4; };
 const months = (a, b) => () => Array.from({ length: b - a + 1 }, (_, i) => ({ v: a + i, n: lab(a + i) }));
@@ -34,6 +34,7 @@ export const TABLES = {
   agreements: { n: 'Trade agreements', one: 'agreement', auto: 'FTA-', fields: [X('n', 'Agreement', { req: 1 }), X('who', 'Countries', { req: 1, hint: 'Names or short codes, with a comma between them' }), X('proof', 'Proof needed'), X('st', 'State')] },
   pairs: { n: 'Prices that move together', one: 'pair', key: join('a', 'b'), fields: [{ k: 'a', n: 'Moves first', type: 'pick', req: 1, opts: from('indices'), ref: 'indices' }, { k: 'b', n: 'Follows', type: 'pick', req: 1, opts: from('indices'), ref: 'indices' }] },
   formulas: { n: 'Copper rod formula, first version', one: 'formula', fixed: 1, plan: 1, fields: [X('n', 'Formula', { ro: 1 }), ...[['lme', 'LME'], ['prem', 'Premium'], ['fac', 'Factor'], ['fx', 'Exchange rate'], ['chg', 'Charges'], ['rate', 'Interest, % a year'], ['days', 'Days']].map(([k, n]) => N(k, n, { ro: 1 })), X('at', 'Date', { ro: 1 }), X('why', 'Source', { ro: 1 })] },
+  logins: { n: 'Demo logins', one: 'login', auto: 'L', fields: [X('n', 'Name on the button', { req: 1 }), P('role', 'Role', [['cm', 'Commodity Manager'], ['head', 'Sourcing Head'], ['fin', 'Finance'], ['data', 'Data owner'], ['sup', 'Supplier']], { req: 1 }), X('mail', 'Email', { req: 1 }), X('pw', 'Demo password', { req: 1 })] },
   settings: { n: 'Settings', one: 'setting', fixed: 1, fields: [X('n', 'Setting', { ro: 1 }), { k: 'v', n: 'Value', type: 'any', req: 1 }, X('u', 'Unit', { ro: 1 })] },
 };
 const NAMES = Object.keys(TABLES), idOf = (t, r) => TABLES[t].key ? TABLES[t].key(r) : r.id;
@@ -42,6 +43,7 @@ const NAMES = Object.keys(TABLES), idOf = (t, r) => TABLES[t].key ? TABLES[t].ke
 const unpack = P => { const db = { v: 1, ctl: P.ctl, rev: P.rev || 0, seq: P.seq || {} }; for (const t of NAMES) { const { k, r } = P.T[t]; db[t] = r.map(a => { const o = {}; for (let i = 0; i < k.length; i++) o[k[i]] = a[i]; o.id = idOf(t, o); return o; }); } return db; };
 const pack = db => { const T = {}; for (const t of NAMES) { const x = TABLES[t], ks = [...new Set([...SEED.T[t].k, ...x.fields.map(f => f.k)])]; T[t] = { k: ks, r: db[t].map(r => ks.map(k => r[k] ?? null)) }; } return { v: 1, ctl: db.ctl, rev: db.rev || 0, seq: db.seq || {}, T }; };
 export const seedDb = () => unpack(SEED);
+export const seedLogins = () => seedDb().logins;
 export const toText = db => JSON.stringify(pack(db));
 export function fromText(x) { // null when the text is not a usable copy
   try { const P = JSON.parse(x); if (P?.v !== 1 || !P.T || !P.ctl) return null; for (const t of NAMES) if (!P.T[t] && SEED.T[t]) P.T[t] = SEED.T[t]; else if (!Array.isArray(P.T[t]?.k) || !Array.isArray(P.T[t]?.r)) return null; const db = unpack(P); for (const x of seedDb().settings) if (!db.settings.some(y => y.id === x.id)) db.settings = [...db.settings, x]; return db; } catch { return null; }
