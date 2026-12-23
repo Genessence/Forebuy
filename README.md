@@ -1,4 +1,4 @@
-# Forebuy
+# Forebuy, Paper design
 
 Procurement planning and spend demo for Amber Enterprises. It runs in the browser only: no server, no database, no internet.
 
@@ -6,7 +6,7 @@ Procurement planning and spend demo for Amber Enterprises. It runs in the browse
 
 ## Open it
 
-Double-click `Forebuy.html`, or drag it into Chrome. Everything you add, change or delete stays in that browser's local storage. To start again, open Data, Activity and choose Reset demo data.
+Double-click `Forebuy-Paper.html`, or drag it into Chrome. Everything you add, change or delete stays in that browser's local storage. To start again, open Data, Activity and choose Reset demo data.
 
 New here? Open **Guide, How it works** in the app.
 

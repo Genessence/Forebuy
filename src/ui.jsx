@@ -42,6 +42,11 @@ const ST = { Submitted: ['wt', 'Waiting'], Returned: ['bad', 'Returned'], Approv
 export const State = ({ s }) => { const x = ST[s] || ['nu', s]; return <Tag k={x[0]}>{x[1]}</Tag>; };
 export const R = ({ c, children, ...p }) => <section {...p} className={'r ' + c}>{children}</section>;
 export const Hd = ({ t, s, children }) => <header className="hd"><h1>{t}</h1>{s && <p>{s}</p>}{children && <div className="act">{children}</div>}</header>;
+/* a page: tabs and filters, a sentence that says what is going on, the cards, and the margin with the one figure that matters */
+export function Page({ t, s, tools, side, next, children, cls }) { const { top, rel, sub } = useApp(); return <div className={'pg ' + (cls || '')}><div className="mc">{top}<Hd t={t} s={s}>{tools}</Hd>{children}</div><aside className="mar" aria-label="In short"><div className="in2">{side}{rel(next)}</div></aside></div>; }
+export const Rw = ({ c, children, g }) => <div className={'rw' + (g ? ' g' : '')} style={{ gridTemplateColumns: c }}>{children}</div>;
+export const Fig = ({ v, on, k, children }) => { const n = String(v).length; return <div className="fig"><strong className={`${k || ''} ${n > 13 ? 'xs' : n > 9 ? 'sm' : ''}`}>{on ? <button type="button" onClick={on} title="See the records">{v}</button> : v}</strong>{children && <p>{children}</p>}</div>; };
+export const Note = ({ t, x, children }) => <div className="note">{t && <H2 t={t}>{x}</H2>}{children}</div>;
 export const H2 = ({ t, children, id }) => <div className="h2"><h2 id={id}>{t}</h2>{typeof children === 'string' ? <span>{children}</span> : children}</div>;
 export const Dl = ({ o }) => <dl>{o.filter(Boolean).map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v === '' || v == null ? <span className="m">{UNK}</span> : typeof v === 'string' && v.length < 40 ? tn(v) : v}</dd></div>)}</dl>;
 export const Kf = ({ v, on, children, title }) => <div className="kf">{on ? <button type="button" onClick={on} title={title || 'See the records'}>{v}</button> : <b>{v}</b>}{children && <span>{children}</span>}</div>;
@@ -77,7 +82,7 @@ export const Sup = ({ id }) => { const { go } = useApp(); return <Lk title={supN
 export const Com = ({ id }) => { const { go, open } = useApp(); return <Lk title={id} onClick={() => E.COMMODITIES[id] ? go('commodity', id) : open({ k: 'drill', title: id, pick: r => r.c === id })}>{id}</Lk>; };
 
 /* ---------- table ---------- */
-const hw = (h, q) => typeof h === 'string' ? h.length * 7.3 + 26 : 0;
+const hw = (h, q) => typeof h === 'string' ? h.length * 7 + 18 : 0;
 /* a table always fits its panel: bar columns shrink to mn, then columns with the highest lo leave first, their value stays in the row tip */
 function fit(cols, W, q) { let C = cols.filter(Boolean).map(c => ({ ...c, w: c.w && Math.max(c.w, hw(c.h, q) + (c.s ? 8 : 0)) })); const need = () => E.sum(C, c => c.w || c.m || 150); const gone = []; if (!W) return [C, gone]; for (const c of C) { const d = need() - W; if (d > 0 && c.mn && c.w > c.mn) c.w = Math.max(c.mn, c.w - d); } while (need() > W) { const lo = C.filter(c => c.lo).sort((a, b) => b.lo - a.lo)[0]; if (!lo) break; gone.push(lo); C = C.filter(c => c !== lo); } for (const c of C) { const d = need() - W; if (d > 0 && !c.w) c.m = Math.max(108, (c.m || 150) - d); } for (const c of C) { const o = cols.find(x => x && x.k === c.k); if (c.mn && c.w < o.w) c.w = Math.min(o.w, c.w + Math.max(0, W - need())); } return [C, gone]; }
 export function Tbl({ cols, rows, foot, onRow, sel, limit = 60, h, cls = '', q, empty, after, label, rowCls }) { // col: {k,h,r,n,w,s,m,mn,lo}

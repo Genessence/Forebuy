@@ -1,6 +1,6 @@
 // Small headless Chrome driver over file://. Its own profile goes in .tmp and is removed after the run.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
-export const ROOT = path.resolve(import.meta.dirname, '..'); export const URL0 = 'file:///' + path.resolve(ROOT, '..', 'Forebuy.html').replaceAll('\\', '/'); const z = m => new Promise(r => setTimeout(r, m));
+export const ROOT = path.resolve(import.meta.dirname, '..'); export const URL0 = 'file:///' + path.resolve(ROOT, '..', 'Forebuy-Paper.html').replaceAll('\\', '/'); const z = m => new Promise(r => setTimeout(r, m));
 export async function chrome(port, { w = 1440, h = 900, mobile = false, profile, keep } = {}) {
   const dir = profile || path.join(ROOT, '.tmp', `chrome-${port}-${process.pid}`); fs.mkdirSync(dir, { recursive: true });
   const p = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--disk-cache-size=1', '--remote-debugging-port=' + port, '--user-data-dir=' + dir, `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' }); process.on('exit', () => { try { p.kill(); } catch { } });

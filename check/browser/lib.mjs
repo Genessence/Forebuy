@@ -1,7 +1,7 @@
 // Own copy of the driver: profile inside .tmp/qa2/prof, ports 9511-9514 only.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
 const H = path.join(import.meta.dirname, '../../.tmp/browser'); fs.mkdirSync(H, { recursive: true }); export const z = m => new Promise(r => setTimeout(r, m));
-export const U = process.env.URL0 || new URL('../../Forebuy.html', import.meta.url).href;
+export const U = process.env.URL0 || new URL('../../Forebuy-Paper.html', import.meta.url).href;
 export const PAGES = 'command material supplier commodity market price landed trade sources demand import forecast compare share alloc actual capacity spend approve budget capex scenario saving exposure gaps data match materials suppliers links defs access activity guide'.split(' ');
 export async function start(port, { w = 1440, h = 900, name, mobile = false } = {}) {
   if (port < 9511 || port > 9514) throw Error('port'); const dir = path.join(H, 'prof', name || `${port}-${process.pid}`); fs.mkdirSync(dir, { recursive: true });
@@ -26,7 +26,7 @@ export async function start(port, { w = 1440, h = 900, name, mobile = false } = 
     T.ls = () => ev(`Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage[k]]))`);
     T.setLs = (k, v) => ev(`localStorage.setItem(${JSON.stringify(k)},${JSON.stringify(v)})`);
     T.role = async n => { await ev(`document.querySelector('button.me').click()`); await z(110); await ev(`[...document.querySelectorAll('[role=option]')].find(o=>o.innerText.trim().startsWith(${JSON.stringify(n)}))?.click()`); await z(260); };
-    T.menu = async (l, v) => { await ev(`[...document.querySelectorAll('.top .mn button')].find(b=>(b.getAttribute('aria-label')||'').startsWith(${JSON.stringify(l)}))?.click()`); await z(130); const r = await ev(`(()=>{const o=[...document.querySelectorAll('[role=option]')].find(o=>__s(o)===${JSON.stringify(v)}||o.dataset.v===${JSON.stringify(v)});o?.click();return !!o})()`); await z(260); if (!r) console.log(`     (driver: no menu value ${v})`); return r; };
+    T.menu = async (l, v) => { await ev(`[...document.querySelectorAll('.sub .mn button')].find(b=>(b.getAttribute('aria-label')||'').startsWith(${JSON.stringify(l)}))?.click()`); await z(130); const r = await ev(`(()=>{const o=[...document.querySelectorAll('[role=option]')].find(o=>__s(o)===${JSON.stringify(v)}||o.dataset.v===${JSON.stringify(v)});o?.click();return !!o})()`); await z(260); if (!r) console.log(`     (driver: no menu value ${v})`); return r; };
     T.rows = (sel = 'main table') => ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(t=>({h:[...t.querySelectorAll('thead th')].map(x=>x.innerText.trim()),b:[...t.querySelectorAll('tbody tr')].map(r=>[...r.children].map(x=>x.innerText.trim())),f:[...t.querySelectorAll('tfoot td')].map(x=>x.innerText.trim())}))`);
     T.ui = () => ev(`(()=>{const D=[...document.querySelectorAll('[role=dialog]')],d=D[D.length-1]||document.querySelector('main');return (D.length?'POPUP':'PAGE')+' :: '+d.innerText.replace(/\\s+/g,' ').slice(0,700)+' ## '+[...d.querySelectorAll('button,input,select,textarea')].map(b=>b.tagName[0]+':'+(b.getAttribute('aria-label')||b.closest('label')?.innerText||b.innerText||b.placeholder||b.type).replace(/\\s+/g,' ').slice(0,40)+(b.disabled?'(off)':'')).join(' ; ').slice(0,900)})()`);
     // text of every page, plus the ones that broke or show a bad value

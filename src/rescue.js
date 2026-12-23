@@ -1,6 +1,6 @@
 // Last help when the app cannot start: plain script, no imports, so it works even if everything else fails.
 (function () {
-  var K = ['forebuy.v1', 'forebuy.data.v1'], NEED = ['materials', 'suppliers', 'plants', 'categories', 'entities', 'indices', 'readings', 'settings'], up = 0;
+  var K = ['forebuy.paper.v1', 'forebuy.paper.data.v1'], NEED = ['materials', 'suppliers', 'plants', 'categories', 'entities', 'indices', 'readings', 'settings'], up = 0;
   function el(t, x, p) { var e = document.createElement(t); if (x) e.textContent = x; p.appendChild(e); return e; }
   function btn(x, f, p, c) { var b = el('button', x, p); b.type = 'button'; b.className = c || 'b2'; b.onclick = f; return b; }
   window.rescue = function (err) {

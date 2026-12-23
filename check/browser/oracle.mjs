@@ -1,5 +1,5 @@
 // Expected figures from the raw stored records only. Shares no code with the app.
-export const open = ls => { const P = JSON.parse(ls['forebuy.data.v1']), o = { rev: P.rev, ctl: P.ctl }; for (const [t, { k, r }] of Object.entries(P.T)) o[t] = r.map(a => Object.fromEntries(k.map((x, i) => [x, a[i]]))); return o; };
+export const open = ls => { const P = JSON.parse(ls['forebuy.paper.data.v1']), o = { rev: P.rev, ctl: P.ctl }; for (const [t, { k, r }] of Object.entries(P.T)) o[t] = r.map(a => Object.fromEntries(k.map((x, i) => [x, a[i]]))); return o; };
 const mt = d => (+d.slice(0, 4) - 2025) * 12 + +d.slice(5, 7) - 4, S = (a, f) => a.reduce((n, x) => n + (f(x) || 0), 0);
 export function facts(db, f = {}) { // f: {p, c, m, s, ts}. Closed months from receipts and costs, budget from budget rows
   const C = Object.fromEntries(db.materials.map(m => [m.id, m.c])), pl = Object.fromEntries([...db.indirect, ...db.projects].map(x => [x.id, x])), on = t => !f.ts || f.ts.includes(t), ok = (p, c, s) => (!f.p || p === f.p) && (!f.c || c === f.c) && (!f.s || s === f.s);

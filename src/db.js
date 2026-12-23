@@ -1,6 +1,6 @@
 // Every record the app uses. Seeded once into this browser, then only the stored copy counts. No screen code, no calculations.
 import SEED from './db.seed.json';
-export const KEY_DB = 'forebuy.data.v1';
+export const KEY_DB = 'forebuy.paper.data.v1';
 const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], lab = t => `${MN[(t + 3) % 12]}-${25 + Math.floor((t + 3) / 12)}`; // month 0 is April 2025
 export const monthOfDate = d => { const [y, m] = String(d).split('-').map(Number); return (y - 2025) * 12 + m - 4; };
 const months = (a, b) => () => Array.from({ length: b - a + 1 }, (_, i) => ({ v: a + i, n: lab(a + i) }));

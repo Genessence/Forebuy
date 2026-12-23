@@ -1,6 +1,6 @@
 // State lives in localStorage only. Approved plan and working draft are kept apart; approval is the only way across.
 import * as E from './engine.js'; import * as D from './db.js';
-const KEY = 'forebuy.v1'; export const DKEY = D.KEY_DB;
+const KEY = 'forebuy.paper.v1'; export const DKEY = D.KEY_DB;
 /* the records: one set of tables in the browser, the engine is rebuilt from it after every change */
 let DB = D.loadDb(); E.init(DB); export const db = () => DB; const setDb = d => { E.init(d); DB = d; }; export const reload = () => setDb(D.loadDb());
 export const ROLES = {
