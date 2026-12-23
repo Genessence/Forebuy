@@ -14,7 +14,7 @@ export function How({ id, cov, flt = true, open: op }) { const { f, view, ver } 
 const KP = { act: 'actual', grn: 'receipts', commit: 'commit', unc: 'uncovered', fac: 'forecast' };
 function Kpi({ id, v, sub, cols, rows, foot, to, cov, csvName }) { const { go } = useApp(); return <><div className="kf" style={{ margin: 0 }}><b data-total>{v}</b><span>{sub}</span></div><How id={id} cov={cov} />{rows && <><div className="row"><span className="m">{num(rows.length)} records</span><span style={{ marginLeft: 'auto' }} />{to && <B2 onClick={() => go(to[1], to[2])}>{to[0]}</B2>}</div><Tbl rows={rows} cols={cols} foot={foot} label="Records" /></>}</>; }
 
-/* every total lands here, down to the real receipt lines */
+/* every total lands here, down to the receipt lines */
 export function Drill({ pick, measure = 'fac', bud, note, period, g0 }) {
   const { sel, R, f, open } = useApp(); const [g, setG] = useState(g0 || 'm');
   const val = r => measure === 'act' ? r.inv || 0 : measure === 'grn' ? r.grn || 0 : measure === 'commit' ? (r.open || 0) + (r.grn || 0) - (r.inv || 0) : measure === 'unc' ? r.unc || 0 : E.facOf(r);

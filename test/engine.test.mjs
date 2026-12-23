@@ -2,7 +2,7 @@ import { build } from 'esbuild'; import assert from 'node:assert/strict'; import
 const out = path.resolve('node_modules/.cache/engine.mjs'); await build({ entryPoints: ['src/engine.js'], bundle: true, format: 'esm', outfile: out, logLevel: 'error' });
 const E = await import(pathToFileURL(out).href); let n = 0; const ok = (name, f) => { f(); n++; console.log('ok  ' + name); }; const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} vs ${b}`);
 const F = { stream: 'all', plant: 'all', commodity: 'all', period: 'FY' }; const x = E.matById[E.EXAMPLE]; const t0 = performance.now(); const R = E.compute({}); console.log('compute ms', (performance.now() - t0) | 0, 'facts', R.facts.length);
-ok('copper rod formula 1,486.655738', () => near(E.rodPrice({ lme: 14483.39, prem: 190, fac: 1.0375, fx: 95.7164088, chg: 6200, rate: 7.75, days: 75 }).total, 1486.655738, 1e-6));
+ok('copper rod formula', () => near(E.rodPrice({ lme: 11850, prem: 175, fac: 1.03, fx: 86.9, chg: 5400, rate: 8, days: 60 }).total, 1095.947056, 1e-6));
 ok('155,000 example, fixed targets show the 13,000 gap', () => { const a = E.allocMonth(x, 21); assert.deepEqual(a.rows.map(r => r.tq), [93000, 38750, 23250]); assert.equal(a.unmet, 13000); assert.equal(a.targetSpend, 79205000); });
 ok('155,000 example, redistributed', () => { const a = E.allocMonth(x, 21, {}, { redistribute: true }); assert.deepEqual(a.rows.map(r => r.q), [80000, 46750, 28250]); assert.equal(a.spend, 79565000); assert.equal(a.unmet, 0); });
 ok('MRN control totals reconcile', () => { const c = E.CONTROL; const o = Object.keys(c).filter(k => k !== 'file'); assert.equal(E.sum(o, k => c[k][0]), c.file[0]); near(E.sum(o, k => c[k][1]), c.file[1], 1); });

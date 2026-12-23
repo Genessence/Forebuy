@@ -2,7 +2,7 @@
 
 Procurement planning and spend demo for Amber Enterprises. It runs in the browser only: no server, no database, no internet.
 
-**This repository holds real supplier names and prices. Keep it private.**
+**All names, prices and quantities are invented. Do not add real supplier data: this repository is public.**
 
 ## Open it
 
@@ -37,9 +37,8 @@ npm run test:browser
 | `src/engine.js`, `src/calc.js` | Every calculation. Nothing on a page is typed in by hand |
 | `src/store.js` | Drafts, approvals, roles, activity |
 | `src/*.jsx` | The pages |
-| `tools/` | Makes the first set of data |
 | `test/`, `check/` | Tests of the calculations, the records and every page |
 
-## What is real
+## The data
 
-Receipt lines of May 2026, material and supplier names, and market prices are real. Other months, future need, capacity and budgets are made up for the demo. Data, Data health in the app shows this in detail.
+Everything in `src/db.seed.json` is made up for the demo: suppliers, materials, plants, prices, quantities, market prices and budgets. The compressor example with suppliers A, B and C is an illustration.

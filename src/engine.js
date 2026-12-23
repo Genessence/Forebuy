@@ -261,7 +261,7 @@ export const indexKnown = c => !!COMMODITIES[c]?.idx;
 // Should cost parts. Without an index link or a should cost the answer is "not known", nothing is made up.
 export function costParts(m) {
   const k = COMMODITIES[m.c], pr = m.elig.length ? priceOf(m, m.elig[0], NOW) : 0; if (!m.sc || !pr || (m.rawp == null && !k?.idx) || m.frp == null || m.mgp == null) return null; const should = pr * m.sc / 100, raw = should * (m.rawp != null ? m.rawp / 100 : k.w), rest = should - raw, fr = rest * m.frp / 100, mg = rest * m.mgp / 100;
-  return { price: pr, should, src: m.demo ? 'Worked example' : 'Simulated AICM model', idx: k?.idx || null, parts: [[m.rawp != null ? 'Raw materials' : idxById[k.idx]?.n || 'Raw materials', raw], ['Conversion', rest - fr - mg], ['Freight and packing', fr], ['Margin', mg]] };
+  return { price: pr, should, src: m.demo ? 'Worked example' : 'Simulated model', idx: k?.idx || null, parts: [[m.rawp != null ? 'Raw materials' : idxById[k.idx]?.n || 'Raw materials', raw], ['Conversion', rest - fr - mg], ['Freight and packing', fr], ['Margin', mg]] };
 }
 export const bomOf = m => (BOMS.get(m.id) || []).map(b => ({ id: b.fg, n: FGN[b.fg] || b.fg, per: b.per, u: m.u, ver: b.ver, from: 12 }));
 // Spend still to come that follows each index. Placed orders have a fixed price, so they count as covered.
@@ -285,7 +285,7 @@ export const DEFS = {
   forecast: { n: 'Forecast for the period', what: 'What the period will cost in all.', how: 'Actual + committed + not ordered yet', src: 'MRN and invoice records, open orders, allocated demand at the price of its month', ver: V },
   budget: { n: 'Approved budget', what: 'The amount Finance has approved.', how: 'Approved budget lines, with the latest approved change', src: 'Budget register', ver: V },
   variance: { n: 'Against budget', what: 'How far the forecast is from the budget.', how: 'Forecast - approved budget', src: 'Same records as both figures', ver: V },
-  actual: { n: 'Invoiced', what: 'Posted invoices, after returns and credits, without recoverable tax.', how: 'Invoice value - returns and credits', src: 'Invoice records and the MRN file', ver: V },
+  actual: { n: 'Invoiced', what: 'Posted invoices, after returns and credits, without recoverable tax.', how: 'Invoice value - returns and credits', src: 'Invoice records and the receipts (MRN)', ver: V },
   receipts: { n: 'Received', what: 'Value of goods received. Shown apart, never added to invoices.', how: 'Net received quantity x order price', src: 'MRN records', ver: V },
   commit: { n: 'Committed', what: 'Open orders not yet received, and goods received but not invoiced.', how: 'Open order value + received not invoiced', src: 'Open orders and MRN records', ver: V },
   uncovered: { n: 'Not ordered yet', what: 'Planned need with no order behind it.', how: '(Allocated quantity - open order quantity) x price of the month', src: 'Demand plan, allocation and price forecast', ver: V },
@@ -294,7 +294,7 @@ export const DEFS = {
   capacity: { n: 'Capacity problems', what: 'Months where an agreed share is above what a supplier can make.', how: 'Agreed quantity > verified capacity', src: 'Verified capacity', ver: V },
   demand: { n: 'Quantity to buy', what: 'Net purchase need.', how: 'Need + safety stock - stock - open receipts - internal supply, never below zero. A figure that is already net is used as it is', src: 'SAP and PPC demand (simulated)', ver: V },
   saving: { n: 'Savings', what: 'Three separate figures. Do not add them.', how: 'Possible: price - should cost. Projected: price - agreed price. Realized: checked receipts x agreed difference', src: 'AICM and COIN records (simulated)', ver: V },
-  rod: { n: 'Copper rod price', what: 'Price per kg for 8 mm rod.', how: '((LME + premium) x factor x exchange rate + charges) / 1,000, plus interest for the days of credit', src: 'Commodity Tracker, 8mm Rod Price, J4:J11', ver: V },
+  rod: { n: 'Copper rod price', what: 'Price per kg for 8 mm rod.', how: '((LME + premium) x factor x exchange rate + charges) / 1,000, plus interest for the days of credit', src: 'Copper rod formula record', ver: V },
 };
 
 init(loadDb());
